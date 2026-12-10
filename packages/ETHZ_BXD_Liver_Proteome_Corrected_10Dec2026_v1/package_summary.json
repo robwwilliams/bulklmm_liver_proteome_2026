@@ -1,0 +1,37 @@
+{
+ "reproduction": [
+  "GN887 (CD+HFD): GeneNetwork has 57 strains, the individual data give 57; 57 of 57 shared strains are reproduced to the third decimal; median |difference| over all values 0.0002",
+  "GN888 (CD): GeneNetwork has 54 strains, the individual data give 54; 53 of 54 shared strains are reproduced to the third decimal; median |difference| over all values 0.0002",
+  "GN889 (HFD): GeneNetwork has 51 strains, the individual data give 51; 50 of 51 shared strains are reproduced to the third decimal; median |difference| over all values 0.0000"
+ ],
+ "animals": 315,
+ "peptides": 32445,
+ "strains": {
+  "CD+HFD": 55,
+  "CD": 53,
+  "HFD": 50
+ },
+ "strain_changes": 14,
+ "exchanged": 4,
+ "diet_changes": 2,
+ "changed_strains": [
+  "BXD102",
+  "BXD24",
+  "BXD27",
+  "BXD34",
+  "BXD44",
+  "BXD65",
+  "BXD65b",
+  "BXD68",
+  "BXD70",
+  "BXD75",
+  "BXD77",
+  "BXD99"
+ ],
+ "individual_file": "GN886_LivProt_Individual_CD-HFD_corrected_10Dec2026.tsv",
+ "mean_files": [
+  "GN887_LivProtAvg_CD+HFD_corrected_10Dec2026.tsv",
+  "GN888_LivProtAvg_CD_corrected_10Dec2026.tsv",
+  "GN889_LivProtAvg_HFD_corrected_10Dec2026.tsv"
+ ]
+}

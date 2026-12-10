@@ -1,0 +1,394 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Commentary_BulkLMM_Draft_10Dec2026_v1</title><style>
+body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #111; max-width: 7in; margin: auto; }
+h1 { font-size: 17pt; margin-top: 0.4em; } h2 { font-size: 13pt; margin-top: 1.2em; } h3 { font-size: 11pt; }
+table { border-collapse: collapse; margin: 0.6em 0; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #bbb; padding: 3px 6px; text-align: left; vertical-align: top; }
+th { background: #f1efe9; }
+img { width: 100%; margin-top: 0.8em; page-break-inside: avoid; }
+p:has(img) { page-break-inside: avoid; page-break-after: avoid; }
+hr { border: 0; page-break-after: always; }
+code { font-size: 9pt; }
+</style></head><body><h1>Commentary on "BulkLMM: Real-time genome scans for multiple quantitative traits using linear mixed models"</h1>
+<p>For Zifan Yu and Saunak Sen, on the draft of 9 December 2026. Written by Claude (Fable 5.2, high effort) at Rob Williams's request, 10 December 2026. It goes with Rob's letter.</p>
+<p>Everything below can be checked. Section 8 lists the scripts and gives short Julia checks to run against BulkLMM.jl v1.3.0. Nothing has been sent to the BulkLMM.jl repository.</p>
+<h2>Summary</h2>
+<ol>
+<li><strong>The Null methods cut strong LOD scores to about a third in the liver proteome.</strong> For ten top cis pQTLs, Null-Grid gives LOD 9 to 15 where Alt-Grid gives 25 to 39 and a plain scan of strain means gives 28 to 38. At LOD ≥ 6, Null-Grid finds 781 cis peptides and Alt-Grid 1,279. The draft shows agreement only up to a LOD of about 2 (section 1).</li>
+<li><strong>Five bugs in v1.3.0,</strong> all fixed with tests in a fork. The largest: effect sizes from the Null methods are not single-marker effects. Fixing it also makes Null-Exact about 11 times faster (section 2).</li>
+<li><strong>Two new scans,</strong> written for this review: a cofactor of its own for each trait (its cis marker), and a marker × covariate interaction test (section 3).</li>
+<li><strong>The benchmark data need diet and age, and 18 animals carry the wrong strain</strong> in GeneNetwork's individual-level liver proteome (section 4).</li>
+<li><strong>Smaller points</strong> on the benchmarks, thresholds, the prior, and the repositories (sections 5 to 7).</li>
+</ol>
+<h2>1. Null against Alt: the main statistical point</h2>
+<p><strong>Data.</strong> The liver proteome of Williams et al. 2022, individual level, from GeneNetwork: 265 BXD animals in 51 strains (after the corrections of section 4), 32,445 peptides, 21,056 markers that collapse to 2,639 distinct patterns. Diet and age are covariates. The kinship matrix is 1 between animals of the same strain.</p>
+<p><strong>Ten of the strongest cis pQTLs</strong>, chosen by Rob from a GeneNetwork search of the strain-mean dataset. "Strain means" is a plain regression of 51 strain means on genotype, with no kinship.</p>
+<table>
+<thead>
+<tr>
+<th>Protein</th>
+<th>Peak marker</th>
+<th>Null-Grid</th>
+<th>Alt-Grid</th>
+<th>Strain means</th>
+<th>h2, null</th>
+<th>h2, alt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tpmt</td>
+<td>Chr13:46.7</td>
+<td>9.3</td>
+<td>31.2</td>
+<td>33.6</td>
+<td>0.90</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Mpst</td>
+<td>Chr15:77.9</td>
+<td>13.2</td>
+<td>24.6</td>
+<td>28.0</td>
+<td>0.90</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>Cps1</td>
+<td>Chr1:62.8</td>
+<td>14.8</td>
+<td>38.7</td>
+<td>35.9</td>
+<td>0.95</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Cyp3a13</td>
+<td>Chr5:137.9</td>
+<td>9.5</td>
+<td>29.2</td>
+<td>32.2</td>
+<td>0.90</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>H2-K</td>
+<td>Chr17:33.1</td>
+<td>14.5</td>
+<td>32.6</td>
+<td>35.5</td>
+<td>0.90</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Gpi1</td>
+<td>Chr7:30.5</td>
+<td>10.6</td>
+<td>33.6</td>
+<td>32.1</td>
+<td>0.95</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>D2hgdh</td>
+<td>Chr1:93.1</td>
+<td>11.0</td>
+<td>30.3</td>
+<td>31.7</td>
+<td>0.90</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Ndufs5</td>
+<td>Chr1:62.8</td>
+<td>12.5</td>
+<td>30.9</td>
+<td>30.6</td>
+<td>0.95</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>Cat</td>
+<td>Chr2:103.3</td>
+<td>12.9</td>
+<td>36.1</td>
+<td>37.8</td>
+<td>0.95</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Gars</td>
+<td>Chr6:54.5</td>
+<td>12.9</td>
+<td>31.8</td>
+<td>33.1</td>
+<td>0.95</td>
+<td>0.25</td>
+</tr>
+</tbody>
+</table>
+<p><strong>All 32,015 peptides with a cis marker</strong>, by the LOD at that marker:</p>
+<table>
+<thead>
+<tr>
+<th>Cis LOD</th>
+<th>Null-Grid</th>
+<th>Alt-Grid</th>
+<th>Strain means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 4</td>
+<td>1,429</td>
+<td>1,770</td>
+<td>1,684</td>
+</tr>
+<tr>
+<td>≥ 6</td>
+<td>781</td>
+<td>1,279</td>
+<td>1,237</td>
+</tr>
+<tr>
+<td>≥ 10</td>
+<td>146</td>
+<td>711</td>
+<td>757</td>
+</tr>
+<tr>
+<td>≥ 20</td>
+<td>0</td>
+<td>176</td>
+<td>211</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why.</strong> A Null method sets h2 once for each trait, before any marker is in the model. With replicate animals in each strain, a large cis effect looks like between-strain variance, so h2 comes out at 0.90 to 0.95. Every marker, the cis marker included, is then tested against that variance. Alt-Grid sets h2 again with the marker in the model, where it falls to zero for most of these peptides.</p>
+<p><strong>What the draft shows instead.</strong></p>
+<ul>
+<li>The mean absolute difference from GEMMA is averaged over about 20 million trait–marker pairs, nearly all of them null. A value of 0.009 says little about the peaks.</li>
+<li>Figs. 3 and 5 stop at −log10(P) = 3, about LOD 2. Fig. 5 already shows Null-Exact at about 2.6 where GEMMA gives 3.</li>
+</ul>
+<p><strong>Suggestions.</strong></p>
+<ul>
+<li>Show agreement where it matters: the LOD at each trait's peak, the peak position, and the QTLs gained or lost at a threshold, for Null-Exact, Null-Grid and Alt-Grid against GEMMA.</li>
+<li>Say plainly when a Null method is safe. In data with replicates within strain, or with loci that explain much of the variance, it is not: the "6 seconds" default would lose about 40% of the cis pQTLs at LOD ≥ 6.</li>
+<li>Consider Alt-Grid as the method to recommend for such data. It is still fast (timings on an Apple M5 Max, 12 threads, 32,445 peptides × 2,639 markers × 265 animals):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>h2 grid</th>
+<th>Seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Null-Grid</td>
+<td>10 values</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>Null-Grid</td>
+<td>20 values</td>
+<td>1.8</td>
+</tr>
+<tr>
+<td>Alt-Grid</td>
+<td>10 values</td>
+<td>11.3</td>
+</tr>
+<tr>
+<td>Alt-Grid</td>
+<td>20 values</td>
+<td>20.8</td>
+</tr>
+<tr>
+<td>Null-Exact (after the fix in section 2)</td>
+<td>–</td>
+<td>18.2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A related weakness of the grid: when the likelihood is flat near zero, Null-Grid can choose h2 = 0 for a trait whose strains clearly differ. One example peptide had 14% of its variance between strains and h2 = 0. The scan then treats 265 animals as independent, and that peptide reached LOD 4 by chance in 27% of permutations, against about 2.4% for the average peptide.</li>
+</ul>
+<h2>2. Bugs in v1.3.0, fixed in a fork</h2>
+<p>Fork: <code>github.com/robwwilliams/BulkLMM.jl</code>, branch <code>cofactor-interaction</code>. The full test suite passes (301 checks, 79 of them new). The new tests compare each result with one weighted regression at a time, and they fail on v1.3.0. A pull request is yours for the asking.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What is wrong in v1.3.0</th>
+<th>Evidence</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Effect sizes from <code>scan</code> (null) and from <code>bulkscan</code> Null-Grid and Null-Exact come from one joint regression on all markers. With more markers than animals that is a minimum-norm solution, so a marker's effect depends on which other markers are scanned.</td>
+<td>A marker simulated with effect 1.0: 0.25 when scanned with 199 others, 0.89 when scanned alone.</td>
+<td><code>bulkscan_helpers.jl</code> (<code>wX0 \ wY0</code>), <code>scan.jl</code> (<code>X00 \ r0</code>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Standard errors are missing from Alt-Grid, from Null-Exact when the number of blocks divides the number of traits, and from <code>scan</code>.</td>
+<td>Output fields differ with <code>nb</code>.</td>
+<td><code>bulkscan.jl</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Alt-Grid with any covariate stops with <code>DimensionMismatch</code>.</td>
+<td>The covariate count is not passed on after the first h2 value.</td>
+<td><code>bulkscan.jl:591</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>scan(...; assumption = "alt")</code> overstates strong LOD scores. It takes the square root of the weights twice and evaluates the null model at the h2 of the alternative.</td>
+<td>LOD 10.5 where the direct likelihood ratio and Alt-Grid both give 6.1.</td>
+<td><code>scan.jl:449</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>A marker that the covariates explain completely (a marker that is also a covariate, or a monomorphic one) is not skipped. If its residual is exactly zero the scan stops with "Dividing by zeros"; otherwise its LOD is computed from rounding error.</td>
+<td>The scan stopped in simulated recombinant inbred data, for markers identical to a cofactor. The draft says nonzero columns are normalized.</td>
+<td><code>colDivide!</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The benchmark LOD scores in the draft are not affected.</strong> Null-Grid and Alt-Grid LODs from <code>bulkscan</code> matched the direct calculation.</li>
+<li><strong>The claim of "effect estimates, standard errors" in the software section is affected</strong> (rows 1 and 2).</li>
+<li><strong>Null-Exact gets faster.</strong> The joint regression in row 1 was a least-squares solve of an n × p matrix for every trait. Without it, Null-Exact on 2,000 peptides fell from 19.6 s to 1.7 s, with identical LOD scores. The Null-Exact times in Table 1 (300 s and 3,282 s) should fall by a similar factor.</li>
+<li><strong>The correct effect is free:</strong> b = r × ‖y‖ / ‖g‖, from the correlation and the two residual norms already computed.</li>
+<li>One smaller fix: <code>h2_panel</code> from Alt-Grid recorded the wrong grid value when the profile likelihood did not rise at every step up to its maximum.</li>
+</ul>
+<h2>3. Two new scans</h2>
+<p>Both use the matrix products of Null-Grid plus partial correlations, and both match the slow calculation to 1e-8 or better in the tests.</p>
+<p><strong><code>bulkscan_cofactor(Y, G, [Z,] K, cofactor)</code></strong>: each trait is adjusted for a cofactor of its own, such as its cis marker (your open issue 106). The trait's h2 is chosen under a null model that includes its cofactor.</p>
+<ul>
+<li>It does what it should to h2: for the 781 peptides with a cis LOD ≥ 6, mean h2 fell from 0.77 to 0.24.</li>
+<li>It did not uncover more trans loci in this dataset. Peptides with a trans peak at LOD ≥ 6: 112 without the cofactor and 117 with it, against 6 and 8 by chance.</li>
+</ul>
+<p><strong><code>bulkscan_interaction(Y, G, [Z,] K, x)</code></strong>: tests whether a marker's effect depends on a covariate such as diet or sex. It returns the 1-d.f. interaction LOD, the 1-d.f. marker LOD, and the 2-d.f. LOD of both.</p>
+<ul>
+<li>Marker × diet in the liver proteome is weak: 23 peptides at LOD ≥ 6 against about 12 by chance.</li>
+<li>A check with the strain as the unit (the difference between diets, 44 strains) shows no excess: 7 against 8 by chance.</li>
+<li>The docstring carries a caution: a single polygenic term does not model polygenic G × E, so the test can be too liberal with replicated strains.</li>
+</ul>
+<p>All these scans used Null-Grid, so section 1 applies to them too. Alt-Grid versions would be the next step.</p>
+<h2>4. The benchmark data</h2>
+<p><strong>Covariates.</strong> The liver proteome is a diet × age design, and the scans in the draft appear to use neither. With diet and age as covariates the cis counts change little (LOD ≥ 6: 801 without, 781 with), but a benchmark that uses them would show the feature and match how the data will be analyzed.</p>
+<p><strong>Sample size.</strong> The draft has 248 mice from 50 strains. GeneNetwork's individual-level dataset has 315 animals with complete data, as in Williams et al. 2022. Leaving out the parents and F1 hybrids gives 265 animals. The draft should say what removed the others.</p>
+<p><strong>Strain assignments.</strong> Each animal was scored against all 135 BXD strains in the genotype file, using the best cis peptide of each of 260 proteins. The animals of its own labeled strain were left out when the genotype means were estimated. GeneNetwork's genotype file is the reference; 18 animals are reassigned to conform to it.</p>
+<table>
+<thead>
+<tr>
+<th>Animals</th>
+<th>GeneNetwork</th>
+<th>Reassigned to</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1085, H2316</td>
+<td>BXD68</td>
+<td>BXD34</td>
+<td>The known BXD34/BXD68 mix-up; GeneNetwork had already corrected four others</td>
+</tr>
+<tr>
+<td>H0030, H0147, H0148, H0328, H1398, H1866</td>
+<td>BXD77</td>
+<td>BXD75</td>
+<td>Every animal labeled BXD77</td>
+</tr>
+<tr>
+<td>H0777</td>
+<td>BXD27</td>
+<td>BXD99</td>
+<td></td>
+</tr>
+<tr>
+<td>H1509 ↔ H1791</td>
+<td>BXD70 ↔ BXD24</td>
+<td>exchanged</td>
+<td>The proteome says their diets are exchanged too</td>
+</tr>
+<tr>
+<td>H1743 ↔ H1822</td>
+<td>BXD102 ↔ BXD44</td>
+<td>exchanged</td>
+<td>The proteome says their sexes are exchanged too</td>
+</tr>
+<tr>
+<td>H1707, H1710, H1713, H1790, H1793</td>
+<td>BXD65</td>
+<td>BXD65b</td>
+<td>A close call on two proteins; the PRIDE run names agree</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>After the changes, 261 of 265 animals match their strain best; the other four are near-ties between substrains.</li>
+<li>Correcting the first 13 raised the cis count at LOD ≥ 6 from 693 to 783 (Null-Grid).</li>
+<li>Your 248 animals almost certainly include some of these. Rob will send the corrected package, <code>ETHZ_BXD_Liver_Proteome_Corrected_10Dec2026_v1</code>: the individual matrix, the three strain-mean matrices, the sample table for all 315 animals, and the evidence for each change.</li>
+<li>In the package the two exchanged pairs are handled by exchanging their data columns, so each animal ID carries its own proteome and its own record stands.</li>
+<li>The liver RNA-seq of the same animals confirms the reassignments: all nine reassigned animals that have RNA-seq match the same new strain there. It also shows that the two exchanges are of proteome samples only, since those animals' RNA-seq matches their records.</li>
+<li>Suheeta Roy, who raised these animals, can check the reassignments against her records.</li>
+<li>Diet was checked the same way and agrees with GeneNetwork for 303 of 315 animals. Two DBA/2J animals (H1140, H1141) are corrected from chow to high fat: the PRIDE run names and their proteomes agree, and GeneNetwork's own diet-specific strain means turn out to have been built with them on high fat. A few weaker cases are flagged in the package's README and left unchanged.</li>
+</ul>
+<h2>5. Other points on the benchmarks</h2>
+<ul>
+<li><strong>The HS benchmark has a floor that is not about h2.</strong> Alt-Grid gives 0.00777 with both 10 and 100 grid values, and the Null methods give 0.0080. Something else separates BulkLMM from GEMMA there: input precision, the kinship matrix, or the conversion from P to LOD.</li>
+<li><strong>31,152 traits are compared in BXD, against 32,445 in the dataset.</strong> The draft does not say why.</li>
+<li><strong>GEMMA's cap on the variance ratio</strong> is given as 10^5 in one place and 10^6 in another.</li>
+<li><strong>The 11,300-fold speedup is not like for like.</strong> BulkLMM ran on 24 threads with loading excluded. GEMMA's threads are not stated, and its time probably includes reading the genotypes for every trait and, unless <code>-d</code> and <code>-u</code> were used, the eigendecomposition each time.</li>
+<li><strong>Closest relatives.</strong> R/qtl2's <code>scan1</code> uses, as we understand it, the same approach as Null-Exact, and Matrix eQTL accepts one error covariance for all traits, which is Null-Grid with a single bin. The first deserves a benchmark and the second a sentence.</li>
+<li><strong>Scaling.</strong> A range for "modest sample sizes" would help. The practical limit is memory for the p × m matrix of LOD scores (17 GB for HS), not n. The sample size adds one eigendecomposition and then scales linearly.</li>
+</ul>
+<h2>6. Thresholds, permutations and the prior</h2>
+<ul>
+<li><strong>P values from chi-square are too liberal</strong> at n = 80, and more so with 265 animals from 51 strains.</li>
+<li><strong>Permutation is in the abstract, but the Results show none,</strong> and it covers one trait at a time. Either show a result or soften the claim.</li>
+<li><strong>Across many traits, a fixed LOD threshold misleads.</strong> In the liver proteome, 770 peptides have a trans peak at LOD ≥ 4, and permuting strain genotypes gives about 765. At LOD ≥ 6 it is 112 against 6. A fast count of what chance gives, with the strain as the unit, would be a useful feature.</li>
+<li><strong>The prior.</strong><ul>
+<li>The benchmarks do not say whether it was on; the default in <code>bulkscan</code> is off.</li>
+<li>The boundary problem is rare in the package's own example: 1 of the first 2,000 traits, with a positive definite kinship matrix (smallest eigenvalue 0.021).</li>
+<li>In Fig. 1b the prior moves the alternative estimate from 0.999 to 0.772, which is not "weakly informative" there.</li>
+<li>One prior scale serves all traits (your issue 93), so the traits must be standardized.</li>
+</ul>
+</li>
+</ul>
+<h2>7. Repositories and text</h2>
+<p><strong>Repositories.</strong></p>
+<ul>
+<li><code>github.com/senresearch/bulklmm-paper-supplement</code> returns "not found". It needs to be public before posting.</li>
+<li>The Zenodo DOI is still to come.</li>
+<li>The draft does not give the BulkLMM.jl version used for the benchmarks.</li>
+<li>"Command-line workflows" are claimed, while issue 110 asks for an example of one.</li>
+</ul>
+<p><strong>Text, in addition to the notes in Rob's letter.</strong></p>
+<ul>
+<li>The Datasets section already cites Williams et al. 2022 (<em>Cell Systems</em> 13:43) for the liver proteome; only the Introduction still cites Ashbrook et al. 2021.</li>
+<li>The reference entries for Williams 2022, Munro 2022 and Teng 2026 lack journal names.</li>
+<li>The abstract should say that the method needs complete data matrices; at present only the Limitations section does.</li>
+<li>Missing data (Rob's suggestion): scan once per missingness pattern, with results streaming from the most common pattern to the least. Each pattern needs only its own kinship decomposition, so the cost grows with the number of patterns and not with the number of traits.</li>
+</ul>
+<h2>8. How to check</h2>
+<p><strong>Scripts and results</strong> are in the folder <code>BulkLMM_work/</code>, which Rob can share: <code>prepare_liver_proteome.py</code>, <code>run_liver_proteome.jl</code>, <code>compare_null_alt_strain_means.jl</code>, <code>explore_trans.jl</code>, <code>check_strain_labels.py</code>, <code>check_diet_labels.py</code>, with run records in <code>results/</code>. The data come from the GeneNetwork API (<code>sample_data/EPFL-ETHZ-BXD-LivProtCD-HF-1119.csv</code> and <code>genotypes/BXD-Longevity.geno</code>).</p>
+<p><strong>Section 2 on v1.3.0, simulated data, about a minute:</strong></p>
+<pre><code class="language-julia">using BulkLMM, Random
+Random.seed!(1); n, p = 60, 200
+G = Float64.(rand(n, p) .&gt; 0.5); K = calcKinship(G)
+Y = randn(n, 6); Y[:, 1] .+= G[:, 10]; y = Y[:, 1:1]
+
+scan(y, G, K).b[10], scan(y, G[:, 10:10], K).b[1]     # row 1: these two should be equal
+keys(bulkscan(Y, G, K; method = &quot;null-exact&quot;, nb = 1)) # row 2: no SE
+bulkscan(Y, G, randn(n, 1), K; method = &quot;alt-grid&quot;)    # row 3: DimensionMismatch
+</code></pre>
+<p>Rows 4 and 5 need linked markers and a heritable trait with a strong locus. The test file <code>test/cofactor_interaction_test.jl</code> in the fork simulates both: it compares <code>scan(...; assumption = "alt")</code> with the likelihood ratio on a fine grid, and scans with a marker as a covariate.</p>
+<p><strong>Section 1 on your own copy of the liver data:</strong> compare <code>bulkscan(...; method = "null-grid")</code> with <code>method = "alt-grid"</code> for the <em>Cat</em> peptide <code>P24270_FSTVTGESGSADTVRDPR_3</code> at its peak on Chr 2 near 103.3 Mb, with diet and age as covariates. We get 12.9 and 36.1.</p></body></html>

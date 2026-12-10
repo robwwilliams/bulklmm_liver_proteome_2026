@@ -1,0 +1,31 @@
+dataset,diet,strain,change,animals_now,median_absolute_change_log2
+GN887,CD+HFD,BXD24,changed,5,0.045
+GN887,CD+HFD,BXD27,changed,2,0.086
+GN887,CD+HFD,BXD34,changed,15,0.026
+GN887,CD+HFD,BXD44,changed,7,0.044
+GN887,CD+HFD,BXD65,changed,8,0.033
+GN887,CD+HFD,BXD65b,changed,8,0.089
+GN887,CD+HFD,BXD70,changed,7,0.032
+GN887,CD+HFD,BXD75,changed,8,0.116
+GN887,CD+HFD,BXD99,changed,3,0.084
+GN887,CD+HFD,BXD102,changed,13,0.024
+GN887,CD+HFD,BXD68,removed: no animal of this strain remains,,
+GN887,CD+HFD,BXD77,removed: no animal of this strain remains,,
+GN888,CD,DBA/2J,"records changed, but the corrected mean equals the one GeneNetwork already has",4,0.000
+GN888,CD,BXD24,changed,4,0.056
+GN888,CD,BXD27,changed,1,0.139
+GN888,CD,BXD34,changed,11,0.036
+GN888,CD,BXD44,changed,3,0.104
+GN888,CD,BXD65,changed,5,0.039
+GN888,CD,BXD65b,changed,4,0.094
+GN888,CD,BXD75,new strain in this dataset,3,
+GN888,CD,BXD99,changed,2,0.137
+GN888,CD,BXD102,changed,6,0.052
+GN888,CD,BXD68,removed: no animal of this strain remains,,
+GN888,CD,BXD77,removed: no animal of this strain remains,,
+GN889,HFD,DBA/2J,"records changed, but the corrected mean equals the one GeneNetwork already has",8,0.000
+GN889,HFD,BXD65,changed,3,0.070
+GN889,HFD,BXD65b,changed,4,0.132
+GN889,HFD,BXD70,changed,4,0.056
+GN889,HFD,BXD75,changed,5,0.104
+GN889,HFD,BXD77,removed: no animal of this strain remains,,

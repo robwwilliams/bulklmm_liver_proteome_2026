@@ -1,0 +1,15 @@
+.DS_Store
+
+# Over GitHub's 100 MB limit. The README says where each comes from.
+data/EPFL-ETHZ-BXD-LivProtCD-HF-1119.csv
+data/BXD-Longevity.geno
+data/rnaseq/UTHSC-BXD-Harv_Liv-1019.csv
+
+# GeneNetwork's strain-mean files (35 MB each). The README says where each comes from.
+data/gn_strain_means/*.csv
+
+# Rebuilt by prepare_liver_proteome.py.
+data/prepared/*.f64
+
+# The four data tables of the package are inside the zip beside its folder.
+packages/*/*.tsv

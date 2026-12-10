@@ -1,0 +1,21 @@
+Liver proteome, trans peaks and chance. Run on 10 Dec 2026 12:32. BulkLMM from /Users/labwilliams/Desktop/BXD_Mortality_Rob/BulkLMM.jl.
+
+A. Example: peptide Q925N2_DRNQNELGHSQR_3 of Sfxn2, gene on Chr 19 at 46.573365 Mb.
+   5 peptides have a cis LOD of 2 to 4 and a trans peak of 4 to 4.5; this is the one nearest 4.25.
+   scan 2: cis LOD 2.51; trans peak LOD 4.15 at rsm10000013709, Chr 18 82.271742 Mb; h2 0.0.
+   scan 3: trans peak LOD 2.81 at Chr 18 82.271742 Mb; LOD at the scan 2 peak marker 2.81; h2 0.0.
+   the protein has 8 peptides; their LOD at that trans marker in scan 2: 0.0, 0.1, 0.1, 0.2, 0.1, 0.2, 0.0, 4.1
+   2000 permutations of this one peptide, highest trans LOD in each:
+   genome-wide thresholds: P = 0.63 (suggestive) LOD 3.31; P = 0.10 LOD 4.68; P = 0.05 LOD 5.09; P = 0.01 LOD 5.99
+   genome-wide P of its trans peak: 0.218; genome-wide P of LOD 4: 0.266, LOD 5: 0.0585, LOD 6: 0.01
+   expected by chance among 32445 peptides at this peptide's rate: LOD >= 4: 8614; LOD >= 5: 1898; LOD >= 6: 324
+
+B. Peptides with a trans peak at LOD >= 4, 5, 6: observed, and the mean over 20 permutations
+   scan 2, all          observed 787; 212; 110   chance 951.8; 92.3; 7.4
+   scan 3, all          observed 966; 220; 113   chance 1147.1; 116.1; 10.8
+   scan 2, strong cis   observed 2; 0; 0   chance 13.3; 1.7; 0.2
+   scan 3, strong cis   observed 12; 1; 0   chance 18.0; 1.4; 0.0
+   (693 peptides have a cis LOD >= 6 in scan 2.)
+
+C. 113 peptides have a trans peak of LOD >= 6 in scan 3, from 76 proteins.
+   in 48 of them, the protein has 3 or more peptides and no other peptide reaches LOD 4 at that marker.

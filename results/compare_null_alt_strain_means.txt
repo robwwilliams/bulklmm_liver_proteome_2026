@@ -1,0 +1,19 @@
+null-grid: 4.2 s; alt-grid: 8.8 s; 51 strains
+peptide                       symbol   peak marker         null-grid  alt-grid  strain means   h2 null  h2 alt
+O55060_GHTVVGVEISEIGIR_3      Tpmt     Chr13:46.7              9.3      31.2          33.6       0.9     0.0
+Q99J99_HIPGAAFFDIDR_3         Mpst     Chr15:77.9             13.2      24.6          28.0       0.9    0.35
+Q8C196_ALENNMSLDEIVR_2.2      Cps1     Chr1:62.8              14.8      38.7          35.9      0.95     0.0
+Q64464_QPVLAITDPDIIK_2        Cyp3a13  Chr5:137.9              9.5      29.2          32.2       0.9     0.0
+P04223_GLPEPLTLR_2            H2-K     Chr17:33.1             14.5      32.6          35.5       0.9     0.0
+P06745_INYTENR_2              Gpi1     Chr7:30.5              10.6      33.6          32.1      0.95     0.0
+Q8CIM3_VLLRPQTSEEVSQILR_3     D2hgdh   Chr1:93.1              11.0      30.3          31.7       0.9     0.0
+Q99LY9_KLGISLDR_2             Ndufs5   Chr1:62.8              12.5      30.9          30.6      0.95     0.3
+P24270_FSTVTGESGSADTVRDPR_3   Cat      Chr2:103.3             12.9      36.1          37.8      0.95     0.0
+Q9CZD3_AEVSELPNVVR_2          Gars     Chr6:54.5              12.9      31.8          33.1      0.95    0.25
+
+peptides by cis LOD (32015 peptides with a cis marker)
+  null-grid     LOD >= 4: 1429; LOD >= 6: 781; LOD >= 10: 146; LOD >= 20: 0
+  alt-grid      LOD >= 4: 1770; LOD >= 6: 1279; LOD >= 10: 711; LOD >= 20: 176
+  strain means  LOD >= 4: 1684; LOD >= 6: 1237; LOD >= 10: 757; LOD >= 20: 211
+  among the 711 peptides with alt-grid cis LOD >= 10: median null-grid 8.4, alt-grid 15.1, strain means 16.5
+peptides with any LOD >= 4 in the strain-mean scan: 3564

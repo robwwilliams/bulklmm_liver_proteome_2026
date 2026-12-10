@@ -1,0 +1,17 @@
+animal,attribute,GeneNetwork_value,corrected_value,basis
+H0030,Strain,BXD77,BXD75,cis pQTL score 521.8 for BXD75 against 214.2 for BXD77
+H0147,Strain,BXD77,BXD75,cis pQTL score 354.5 for BXD75 against 164.1 for BXD77
+H0148,Strain,BXD77,BXD75,cis pQTL score 457.5 for BXD75 against 190.3 for BXD77
+H0328,Strain,BXD77,BXD75,cis pQTL score 494.5 for BXD75 against 193.9 for BXD77
+H0777,Strain,BXD27,BXD99,cis pQTL score 459.3 for BXD99 against -81.9 for BXD27
+H1085,Strain,BXD68,BXD34,cis pQTL score 483.8 for BXD34 against -115.5 for BXD68
+H1140,Tx,CD,HF,"PRIDE run name says HF; proteome diet score 1.01 (chow median -0.97, high fat median +0.92)"
+H1141,Tx,CD,HF,"PRIDE run name says HF; proteome diet score 1.3 (chow median -0.97, high fat median +0.92)"
+H1398,Strain,BXD77,BXD75,cis pQTL score 537.4 for BXD75 against 220.0 for BXD77
+H1707,Strain,BXD65,BXD65b,cis pQTL score higher for BXD65b than for BXD65 by 7.7 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1710,Strain,BXD65,BXD65b,cis pQTL score higher for BXD65b than for BXD65 by 9.4 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1713,Strain,BXD65,BXD65b,cis pQTL score higher for BXD65b than for BXD65 by 5.7 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1790,Strain,BXD65,BXD65b,cis pQTL score higher for BXD65b than for BXD65 by 3.7 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1793,Strain,BXD65,BXD65b,cis pQTL score higher for BXD65b than for BXD65 by 6.5 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1866,Strain,BXD77,BXD75,cis pQTL score 419.7 for BXD75 against 237.5 for BXD77
+H2316,Strain,BXD68,BXD34,cis pQTL score 577.3 for BXD34 against -68.4 for BXD68

@@ -1,0 +1,32 @@
+Williams 2022 liver proteome, BulkLMM scans. Run on 10 Dec 2026 12:20.
+Julia 1.13.4, 12 Julia threads, 17 BLAS threads, BulkLMM 1.3.0 from /Users/labwilliams/Desktop/BXD_Mortality_Rob/BulkLMM.jl.
+265 animals in 53 BXD strains; 32445 peptides; 2691 markers (one per run of identical neighbors, from 21056).
+h2 grid: 0.0 to 0.95 in steps of 0.05. Method: null-grid.
+
+Scan 1, no covariates: 1.0 s. Mean h2 0.127. Inflation 1.12.
+  peptides with a cis LOD:    LOD >= 4: 1318; LOD >= 5: 972; LOD >= 6: 703
+  peptides with a trans peak: LOD >= 4: 744; LOD >= 5: 208; LOD >= 6: 113
+Scan 2, diet and age: 0.8 s. Mean h2 0.147. Inflation 1.13.
+  peptides with a cis LOD:    LOD >= 4: 1309; LOD >= 5: 968; LOD >= 6: 693
+  peptides with a trans peak: LOD >= 4: 787; LOD >= 5: 212; LOD >= 6: 110
+Scan 3, diet, age and cis cofactor: 3.8 s. Mean h2 0.114. Inflation 1.16.
+  peptides with a trans peak: LOD >= 4: 966; LOD >= 5: 220; LOD >= 6: 113
+  among the 693 peptides with cis LOD >= 6 in scan 2:
+    mean h2: scan 2 0.764, scan 3 0.304
+    trans peak, scan 2: LOD >= 4: 2; LOD >= 5: 0; LOD >= 6: 0
+    trans peak, scan 3: LOD >= 4: 12; LOD >= 5: 1; LOD >= 6: 0
+    median trans peak LOD: scan 2 2.38, scan 3 2.5
+Scan 4, marker-by-diet interaction (animals): 1.2 s. Inflation 1.06.
+  peptides with an interaction peak: LOD >= 4: 897; LOD >= 5: 132; LOD >= 6: 22
+Scan 5, diet difference by strain (44 strains on both diets): 0.5 s. Inflation 1.08.
+  peptides with a peak: LOD >= 4: 1006; LOD >= 5: 99; LOD >= 6: 11
+  of the 22 peptides with an animal-level interaction peak of LOD >= 6, the strain-level LOD at the same marker is
+    >= 3 for 18, >= 4 for 10; median 3.88
+  correlation of animal-level and strain-level LOD scores over 2 million marker-peptide pairs: 0.864
+
+Chance: mean number of peptides per permutation of strain genotypes (5 permutations) at LOD >= 4, 5, 6
+  cis, diet and age          0.6; 0.0; 0.0
+  trans, diet and age        791.4; 69.8; 8.2
+  trans, diet, age and cis   970.2; 85.2; 10.6
+  interaction, animals       769.0; 89.8; 8.6
+  diet difference, strains   979.0; 113.6; 12.0

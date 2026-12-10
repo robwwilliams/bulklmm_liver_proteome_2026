@@ -1,0 +1,21 @@
+Liver proteome, trans peaks and chance. Run on 10 Dec 2026 13:49. BulkLMM from /Users/labwilliams/Desktop/BXD_Mortality_Rob/BulkLMM.jl.
+
+A. Example: peptide P46061_TQVAGGQLSFK_2 of Rangap1, gene on Chr 15 at 81.70438 Mb.
+   10 peptides have a cis LOD of 2 to 4 and a trans peak of 4 to 4.5; this is the one nearest 4.25.
+   scan 2: cis LOD 2.38; trans peak LOD 4.29 at rsm10000004034, Chr 6 145.388697 Mb; h2 0.0.
+   scan 3: trans peak LOD 3.13 at Chr 6 145.388697 Mb; LOD at the scan 2 peak marker 3.13; h2 0.0.
+   the protein has 5 peptides; their LOD at that trans marker in scan 2: 0.0, 0.3, 4.3, 1.8, 0.1
+   2000 permutations of this one peptide, highest trans LOD in each:
+   genome-wide thresholds: P = 0.63 (suggestive) LOD 2.33; P = 0.10 LOD 3.2; P = 0.05 LOD 3.49; P = 0.01 LOD 4.09
+   genome-wide P of its trans peak: 0.005; genome-wide P of LOD 4: 0.012, LOD 5: 0.0005, LOD 6: 0.0
+   expected by chance among 32445 peptides at this peptide's rate: LOD >= 4: 389; LOD >= 5: 16; LOD >= 6: 0
+
+B. Peptides with a trans peak at LOD >= 4, 5, 6: observed, and the mean over 20 permutations
+   scan 2, all          observed 770; 185; 112   chance 765.5; 73.0; 6.2
+   scan 3, all          observed 953; 208; 117   chance 947.3; 94.2; 8.1
+   scan 2, strong cis   observed 1; 1; 0   chance 17.3; 2.7; 0.8
+   scan 3, strong cis   observed 14; 2; 2   chance 23.2; 2.3; 0.1
+   (781 peptides have a cis LOD >= 6 in scan 2.)
+
+C. 117 peptides have a trans peak of LOD >= 6 in scan 3, from 81 proteins.
+   in 58 of them, the protein has 3 or more peptides and no other peptide reaches LOD 4 at that marker.

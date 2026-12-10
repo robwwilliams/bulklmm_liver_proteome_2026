@@ -1,0 +1,5 @@
+animal,strain,diet,age_days,sex,now_carries_the_data_filed_in_GN886_under,basis
+H1509,BXD70,HF,357,F,H1791,sample exchanged with H1791: cis pQTL score 483.4 for BXD24 against -36.1 for BXD70; diet score -0.63
+H1743,BXD102,CD,517,M,H1822,sample exchanged with H1822: cis pQTL score 523.7 for BXD44 against -74.1 for BXD102; diet score -1.64
+H1791,BXD24,CD,205,F,H1509,sample exchanged with H1509: cis pQTL score 454.0 for BXD70 against -83.1 for BXD24; diet score 0.92
+H1822,BXD44,CD,240,F,H1743,sample exchanged with H1743: cis pQTL score 462.4 for BXD102 against -28.0 for BXD44; diet score -1.57

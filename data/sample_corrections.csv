@@ -1,0 +1,19 @@
+animal,GeneNetwork_strain,corrected_strain,GeneNetwork_diet,corrected_diet,GeneNetwork_age_days,corrected_age_days,basis
+H0030,BXD77,BXD75,CD,CD,757,757,cis pQTL score 521.8 for BXD75 against 214.2 for BXD77
+H0147,BXD77,BXD75,HF,HF,353,353,cis pQTL score 354.5 for BXD75 against 164.1 for BXD77
+H0148,BXD77,BXD75,CD,CD,352,352,cis pQTL score 457.5 for BXD75 against 190.3 for BXD77
+H0328,BXD77,BXD75,HF,HF,723,723,cis pQTL score 494.5 for BXD75 against 193.9 for BXD77
+H0777,BXD27,BXD99,CD,CD,226,226,cis pQTL score 459.3 for BXD99 against -81.9 for BXD27
+H1085,BXD68,BXD34,CD,CD,545,545,cis pQTL score 483.8 for BXD34 against -115.5 for BXD68
+H1398,BXD77,BXD75,CD,CD,460,460,cis pQTL score 537.4 for BXD75 against 220.0 for BXD77
+H1509,BXD70,BXD24,HF,CD,357,205,sample exchanged with H1791: cis pQTL score 483.4 for BXD24 against -36.1 for BXD70; diet score -0.63
+H1707,BXD65,BXD65b,HF,HF,187,187,cis pQTL score higher for BXD65b than for BXD65 by 7.7 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1710,BXD65,BXD65b,CD,CD,187,187,cis pQTL score higher for BXD65b than for BXD65 by 9.4 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1713,BXD65,BXD65b,HF,HF,174,174,cis pQTL score higher for BXD65b than for BXD65 by 5.7 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1743,BXD102,BXD44,CD,CD,517,240,sample exchanged with H1822: cis pQTL score 523.7 for BXD44 against -74.1 for BXD102; diet score -1.64
+H1790,BXD65,BXD65b,HF,HF,527,527,cis pQTL score higher for BXD65b than for BXD65 by 3.7 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1791,BXD24,BXD70,CD,HF,205,357,sample exchanged with H1509: cis pQTL score 454.0 for BXD70 against -83.1 for BXD24; diet score 0.92
+H1793,BXD65,BXD65b,CD,CD,527,527,cis pQTL score higher for BXD65b than for BXD65 by 6.5 at the 2 of 260 proteins where the substrains differ; the PRIDE run name also says BXD65b
+H1822,BXD44,BXD102,CD,CD,240,517,sample exchanged with H1743: cis pQTL score 462.4 for BXD102 against -28.0 for BXD44; diet score -1.57
+H1866,BXD77,BXD75,HF,HF,511,511,cis pQTL score 419.7 for BXD75 against 237.5 for BXD77
+H2316,BXD68,BXD34,CD,CD,735,735,cis pQTL score 577.3 for BXD34 against -68.4 for BXD68
